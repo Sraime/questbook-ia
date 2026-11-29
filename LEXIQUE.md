@@ -26,7 +26,7 @@ décidé, le joueur n'a pas à en soupçonner l'existence.
 | [Maître du jeu (MJ)](#maître-du-jeu-mj) | Celui qui anime la table et décide de son organisation. |
 | [Investigateur](#investigateur) | Le personnage qu'un joueur incarne. Le produit ne dit plus « personnage ». |
 | [Table](#table) | Le groupe qui joue ensemble, et le seul objet vraiment partagé. |
-| [Session](#session) | Une soirée de jeu datée, proposée par le MJ à sa table. |
+| [Session](#session) | Une soirée de jeu datée, proposée par le MJ à sa table. Elle peut être la suite d'une autre. |
 | [Scénario](#scénario) | Une aventure écrite par Questbook, qu'on possède et qu'on télécharge. |
 | [Plateau](#plateau) | La carte et les pions d'une session. Le MJ les dispose, la table les regarde. |
 | [Asset](#asset) | Un pion qu'on peut poser sur un plateau, ou la carte qu'on met dessous. |
@@ -159,6 +159,14 @@ Une séance commencée se **participe** : le joueur qui en est ouvre l'écran de
 la séance, le même que celui du MJ, mais réduit au [plateau](#plateau) qu'il
 regarde et aux investigateurs de la table.
 
+Une session peut **poursuivre** une session passée de la même table : elle en
+est la **suite**. Toutes les sessions d'une suite partagent ce que le MJ a
+préparé — PNJ, indices et leurs partages, scénario, plateau, notes — et le
+modifier depuis l'une le modifie pour toutes. Poursuivre n'importe quelle
+session d'une suite revient à la rejoindre. Le joueur ne voit pas la suite :
+il voit des soirées, et retrouve d'une soirée à l'autre ce qu'on lui a montré.
+Dans le code, c'est `seriesId`, l'id de la première session de la suite.
+
 ## Scénario
 
 Une **aventure écrite par Questbook** : son pitch, son contexte, son
@@ -206,7 +214,7 @@ Trois propriétés qui en font un objet à part :
   pixels : le même plateau se retrouve identique d'un écran à l'autre.
 
 Les **notes** du MJ, elles, n'ont pas suivi : elles restent sur l'appareil, et
-appartiennent au couple session + compte. Ce qu'il y écrit ne regarde que lui.
+appartiennent au couple suite + compte. Ce qu'il y écrit ne regarde que lui.
 
 ## Asset
 
