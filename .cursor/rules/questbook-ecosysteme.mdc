@@ -177,7 +177,10 @@ $t = [System.IO.File]::ReadAllText($p, $utf8)
 [System.IO.File]::WriteAllText($p, $t, $utf8)
 ```
 
-Jamais `Set-Content` ni `Out-File` nus. Et attention : sur PowerShell 5.1,
+Jamais `Set-Content` ni `Out-File` nus. Et jamais `-Encoding ascii` non
+plus, qui a l'air prudent : un patch de `git diff` ecrit ainsi, puis
+reapplique par `git apply`, a change « À la une » en `?? la une` sans la
+moindre erreur. Seul un test qui cherchait le libelle l'a vu. Et attention : sur PowerShell 5.1,
 `-Encoding utf8` **ajoute un BOM**, qui se voit ensuite en tete de fichier ou
 de message de commit. Seul `UTF8Encoding($false)` ci-dessus n'en met pas.
 
