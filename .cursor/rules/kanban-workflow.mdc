@@ -70,6 +70,15 @@ La connexion demande un compte de la base visee et un code TOTP, que
 Prisma plutot que d'emprunter celui de Robin, et l'effacer en partant avec ce
 qu'il a ecrit.
 
+Apres un `git switch` ou un `git rebase`, **redemarrer le `npm run dev`
+d'`admin-web`** avant de regarder quoi que ce soit. Sous Windows, Vite peut
+rater la reecriture d'un fichier et continuer de le servir perime, a cote de
+voisins a jour : le 29 novembre, un `AssetEditor` d'avant passait un
+`PinnedCheck` neuf sans sa prop `onSale`, et la case « A la une » restait
+grisee sur un article en vente. `tsc` ne voit rien, il lit le disque. Le
+doute se leve en lisant ce que le serveur sert :
+`curl.exe -s http://localhost:5174/src/<Fichier>.tsx`.
+
 Deux pieges de capture : `fullPage` ne sert a rien, la page fait `100vh` et
 c'est un conteneur interne qui defile — `locator.evaluate((n) => n.scrollBy())`
 sur ce conteneur. Et rien a l'ecran ne dit si l'API au bout est celle de dev ou
