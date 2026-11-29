@@ -188,7 +188,7 @@ consultable dans le mode MJ pendant la partie.
 
 La **carte et les pions** d'une session, tels que le MJ les dispose pendant
 qu'il anime. Un fond de carte choisi dans un catalogue, des
-[assets](#asset) posés dessus, déplaçables et redimensionnables.
+[assets](#asset) posés dessus, déplaçables, redimensionnables et orientables.
 
 Trois propriétés qui en font un objet à part :
 
