@@ -288,6 +288,14 @@ second achat comme le même, jamais comme une erreur. Un article possédé
 n'affiche plus son prix — ce qu'il coûtait n'intéresse plus personne une fois
 qu'il est à vous.
 
+Un **coupon** est un code, créé au backoffice, qui donne **un article** de la
+boutique — asset, scénario ou bundle — quels que soient son prix et sa
+disponibilité. Il vaut jusqu'à une **date limite** et pour un **nombre
+d'utilisations** ; un compte ne l'utilise qu'une fois. Le joueur le tape
+depuis le ticket de la boutique. Un coupon ne se supprime pas, il se
+**désactive**. Ce n'est pas une réduction : il n'y a pas de prix à réduire
+tant que le paiement n'existe pas, et un coupon donne l'article entier.
+
 ## Signalement
 
 Ce qu'un joueur dépose quand un contenu écrit par quelqu'un d'autre le
