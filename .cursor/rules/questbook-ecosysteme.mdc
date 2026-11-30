@@ -138,6 +138,19 @@ La lecon generale : **une carte qui touche a Flutter ou a Gradle ne passe pas
 en `Tests` sur la foi de la CI.** Il faut un `flutter run` sur l'emulateur, et
 un `flutter build appbundle --release` si une publication suit.
 
+## Un hash de `sqlite3` qui ne correspond pas
+
+Le paquet `sqlite3` telecharge sa bibliotheque native au moment du build, et
+en verifie l'empreinte. Le 30 novembre, la distribution de la `1.48.3+73` a
+echoue sur `Bad state: Hash of downloaded file libsqlite3.arm.android.so is
+..., expected ...`, sans qu'aucune dependance n'ait bouge depuis la release
+precedente, construite le jour meme. Relancer le job (`gh run rerun <id>
+--failed`) a suffi : un telechargement abime.
+
+Une fois, c'est un accident. **Deux fois de suite, c'est un signal** : le
+binaire publie a change, et ce controle est justement la pour l'arreter. Ne
+pas contourner, verifier le depot du paquet et prevenir Robin.
+
 ## Faire evoluer ces regles
 
 Le `.cursor/rules` de la racine est un lien vers celui de `questbook-ia` : le
